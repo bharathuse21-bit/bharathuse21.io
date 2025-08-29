@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedStudyShare - For MBBS Students</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2a5c81;
+            --secondary: #1e3a5f;
+            --accent: #4a8cbb;
+            --light: #f0f7ff;
+            --dark: #1a2b40;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --gray: #adb5bd;
+            --year1: #4361ee;
+            --year2: #3a0ca3;
+            --year3: #7209b7;
+            --year4: #f72585;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9ff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .main {
+            padding: 2rem 0;
+        }
+        
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 10px;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .post-form {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-title {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 0.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .file-upload {
+            border: 2px dashed var(--gray);
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--primary);
+        }
+        
+        .file-upload i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .file-list {
+            margin-top: 1rem;
+        }
+        
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--light);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+        }
+        
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        button:hover {
+            background-color: var(--secondary);
+        }
+        
+        .btn-delete {
+            background-color: var(--warning);
+            padding: 0.4rem 0.8rem;
+            font-size: 0.9rem;
+        }
+        
+        .btn-delete:hover {
+            background-color: #c1121f;
+        }
+        
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .year-filter {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .year-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background-color: var(--light);
+            color: var(--dark);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .year-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .year-btn.year1.active {
+            background-color: var(--year1);
+        }
+        
+        .year-btn.year2.active {
+            background-color: var(--year2);
+        }
+        
+        .year-btn.year3.active {
+            background-color: var(--year3);
+        }
+        
+        .year-btn.year4.active {
+            background-color: var(--year4);
+        }
+        
+        .search-box {
+            display: flex;
+            max-width: 300px;
+            flex-grow: 1;
+        }
+        
+        .search-box input {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+        
+        .search-box button {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+        
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .material-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .material-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .card-category {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+        
+        .card-year {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            margin-right: 0.5rem;
+            color: white;
+        }
+        
+        .year-1 {
+            background-color: var(--year1);
+        }
+        
+        .year-2 {
+            background-color: var(--year2);
+        }
+        
+        .year-3 {
+            background-color: var(--year3);
+        }
+        
+        .year-4 {
+            background-color: var(--year4);
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        .card-content {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+        
+        .card-attachments {
+            margin-top: 1rem;
+        }
+        
+        .attachment {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background-color: var(--light);
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+            text-decoration: none;
+            color: var(--dark);
+            transition: background-color 0.3s;
+        }
+        
+        .attachment:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .card-footer {
+            padding: 1rem 1.5rem;
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--gray);
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .filter-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .filter-options {
+                flex-wrap: wrap;
+            }
+            
+            .materials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-box {
+                max-width: 100%;
+            }
+            
+            .year-filter {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-book-medical"></i>
+                    <span>MedStudyShare</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="main">
+        <div class="container">
+            <section class="hero">
+                <h1>Medical Study Sharing Platform</h1>
+                <p>Share and access study materials, PDFs, images, and notes for MBBS students across all years</p>
+            </section>
+            
+            <section class="post-form">
+                <h2 class="form-title">
+                    <i class="fas fa-plus-circle"></i>
+                    Share New Medical Study Material
+                </h2>
+                <form id="materialForm">
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input type="text" id="title" required placeholder="e.g., Cardiology Notes, Anatomy Diagrams">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="year">MBBS Year</label>
+                        <select id="year" required>
+                            <option value="">Select Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" required>
+                            <option value="">Select Subject</option>
+                            <option value="Anatomy">Anatomy</option>
+                            <option value="Physiology">Physiology</option>
+                            <option value="Biochemistry">Biochemistry</option>
+                            <option value="Pathology">Pathology</option>
+                            <option value="Pharmacology">Pharmacology</option>
+                            <option value="Microbiology">Microbiology</option>
+                            <option value="Forensic Medicine">Forensic Medicine</option>
+                            <option value="Medicine">Medicine</option>
+                            <option value="Surgery">Surgery</option>
+                            <option value="Pediatrics">Pediatrics</option>
+                            <option value="ObGyn">Obstetrics & Gynecology</option>
+                            <option value="Ophthalmology">Ophthalmology</option>
+                            <option value="ENT">ENT</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="content">Description</label>
+                        <textarea id="content" required placeholder="Describe your study material, key topics, or important notes..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Attachments (PDFs, Images)</label>
+                        <div class="file-upload" id="fileUpload">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload or drag and drop</p>
+                            <p>PDF, PNG, JPG up to 10MB</p>
+                            <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png" style="display: none;">
+                        </div>
+                        <div class="file-list" id="fileList"></div>
+                    </div>
+                    
+                    <button type="submit">
+                        <i class="fas fa-paper-plane"></i>
+                        Share Material
+                    </button>
+                </form>
+            </section>
+            
+            <section class="materials-section">
+                <div class="filter-bar">
+                    <h2>
+                        <i class="fas fa-book-medical"></i>
+                        Study Materials
+                    </h2>
+                    <div class="filter-options">
+                        <div class="year-filter">
+                            <button class="year-btn active" data-year="all">All Years</button>
+                            <button class="year-btn year1" data-year="1">1st Year</button>
+                            <button class="year-btn year2" data-year="2">2nd Year</button>
+                            <button class="year-btn year3" data-year="3">3rd Year</button>
+                            <button class="year-btn year4" data-year="4">4th Year</button>
+                        </div>
+                        
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Search materials...">
+                            <button id="searchButton">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        
+                        <select id="filterSubject">
+                            <option value="all">All Subjects</option>
+                            <option value="Anatomy">Anatomy</option>
+                            <option value="Physiology">Physiology</option>
+                            <option value="Biochemistry">Biochemistry</option>
+                            <option value="Pathology">Pathology</option>
+                            <option value="Pharmacology">Pharmacology</option>
+                            <option value="Microbiology">Microbiology</option>
+                            <option value="Forensic Medicine">Forensic Medicine</option>
+                            <option value="Medicine">Medicine</option>
+                            <option value="Surgery">Surgery</option>
+                            <option value="Pediatrics">Pediatrics</option>
+                            <option value="ObGyn">Obstetrics & Gynecology</option>
+                            <option value="Ophthalmology">Ophthalmology</option>
+                            <option value="ENT">ENT</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="materialsContainer" class="materials-grid">
+                    <!-- Materials will be displayed here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get DOM elements
+            const materialForm = document.getElementById('materialForm');
+            const fileUpload = document.getElementById('fileUpload');
+            const fileInput = document.getElementById('fileInput');
+            const fileList = document.getElementById('fileList');
+            const yearFilter = document.querySelectorAll('.year-btn');
+            const filterSubject = document.getElementById('filterSubject');
+            const searchInput = document.getElementById('searchInput');
+            const searchButton = document.getElementById('searchButton');
+            const materialsContainer = document.getElementById('materialsContainer');
+            
+            // Store uploaded files
+            let uploadedFiles = [];
+            
+            // Load materials from localStorage or initialize empty array
+            let studyMaterials = JSON.parse(localStorage.getItem('medStudyMaterials')) || [];
+            
+            // Add some sample data for demonstration
+            if (studyMaterials.length === 0) {
+                studyMaterials = [
+                    {
+                        id: 1,
+                        title: "Anatomy of Human Heart",
+                        year: "1",
+                        subject: "Anatomy",
+                        content: "Detailed diagrams and notes about the structure of the human heart, chambers, valves, and blood flow patterns.",
+                        attachments: [{name: "heart_anatomy.pdf", size: 2500000, type: "application/pdf"}],
+                        date: new Date().toISOString()
+                    },
+                    {
+                        id: 2,
+                        title: "Pharmacology Drug Classifications",
+                        year: "2",
+                        subject: "Pharmacology",
+                        content: "Complete classification of drugs with mechanisms of action, indications, and side effects.",
+                        attachments: [{name: "pharmacology_notes.pdf", size: 3200000, type: "application/pdf"}],
+                        date: new Date().toISOString()
+                    },
+                    {
+                        id: 3,
+                        title: "Common Surgical Procedures",
+                        year: "3",
+                        subject: "Surgery",
+                        content: "Step-by-step guide to common surgical procedures with illustrations and precautions.",
+                        attachments: [{name: "surgical_procedures.pdf", size: 4100000, type: "application/pdf"}],
+                        date: new Date().toISOString()
+                    },
+                    {
+                        id: 4,
+                        title: "Pediatric Growth Charts",
+                        year: "4",
+                        subject: "Pediatrics",
+                        content: "Comprehensive growth charts and developmental milestones for pediatric patients.",
+                        attachments: [{name: "growth_charts.pdf", size: 1800000, type: "application/pdf"}],
+                        date: new Date().toISOString()
+                    }
+                ];
+                localStorage.setItem('medStudyMaterials', JSON.stringify(studyMaterials));
+            }
+            
+            // Function to save materials to localStorage
+            function saveMaterials() {
+                localStorage.setItem('medStudyMaterials', JSON.stringify(studyMaterials));
+            }
+            
+            // Handle file upload
+            fileUpload.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', function() {
+                for (let i = 0; i < this.files.length; i++) {
+                    const file = this.files[i];
+                    if (file.size > 10 * 1024 * 1024) {
+                        alert('File size must be less than 10MB');
+                        continue;
+                    }
+                    
+                    uploadedFiles.push(file);
+                    
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'file-item';
+                    fileItem.innerHTML = `
+                        <div>
+                            <i class="fas fa-file-pdf" style="color: #e74c3c;"></i>
+                            <span>${file.name}</span>
+                            <small>(${(file.size / 1024 / 1024).toFixed(2)} MB)</small>
+                        </div>
+                        <button type="button" class="btn-delete" data-name="${file.name}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    fileList.appendChild(fileItem);
+                }
+                
+                // Add event listeners to delete buttons
+                document.querySelectorAll('.file-item .btn-delete').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const fileName = this.getAttribute('data-name');
+                        uploadedFiles = uploadedFiles.filter(file => file.name !== fileName);
+                        this.parentElement.remove();
+                    });
+                });
+                
+                // Reset file input
+                fileInput.value = '';
+            });
+            
+            // Function to display materials
+            function displayMaterials(materials = studyMaterials) {
+                materialsContainer.innerHTML = '';
+                
+                if (materials.length === 0) {
+                    materialsContainer.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-file-medical"></i>
+                            <h3>No study materials yet</h3>
+                            <p>Share your first medical study material using the form above!</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                materials.forEach(material => {
+                    const materialCard = document.createElement('div');
+                    materialCard.className = 'material-card';
+                    
+                    let attachmentsHTML = '';
+                    if (material.attachments && material.attachments.length > 0) {
+                        attachmentsHTML = `
+                            <div class="card-attachments">
+                                <p><strong>Attachments:</strong></p>
+                                ${material.attachments.map(att => `
+                                    <a href="#" class="attachment">
+                                        <i class="fas fa-file-pdf" style="color: #e74c3c;"></i>
+                                        <span>${att.name}</span>
+                                    </a>
+                                `).join('')}
+                            </div>
+                        `;
+                    }
+                    
+                    materialCard.innerHTML = `
+                        <div class="card-header">
+                            <h3 class="card-title">${material.title}</h3>
+                            <span class="card-year year-${material.year}">Year ${material.year}</span>
+                            <span class="card-category">${material.subject}</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-content">${material.content}</p>
+                            ${attachmentsHTML}
+                        </div>
+                        <div class="card-footer">
+                            <p class="card-date">Posted on ${new Date(material.date).toLocaleDateString()}</p>
+                            <div class="action-buttons">
+                                <button class="btn-delete" data-id="${material.id}">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    materialsContainer.appendChild(materialCard);
+                });
+                
+                // Add event listeners to delete buttons
+                document.querySelectorAll('.btn-delete').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = parseInt(this.getAttribute('data-id'));
+                        deleteMaterial(id);
+                    });
+                });
+            }
+            
+            // Function to delete a material
+            function deleteMaterial(id) {
+                if (confirm('Are you sure you want to delete this material?')) {
+                    studyMaterials = studyMaterials.filter(material => material.id !== id);
+                    saveMaterials();
+                    displayMaterials();
+                }
+            }
+            
+            // Function to handle form submission
+            materialForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const title = document.getElementById('title').value;
+                const year = document.getElementById('year').value;
+                const subject = document.getElementById('subject').value;
+                const content = document.getElementById('content').value;
+                
+                // Prepare attachments data
+                const attachments = uploadedFiles.map(file => ({
+                    name: file.name,
+                    size: file.size,
+                    type: file.type
+                }));
+                
+                const newMaterial = {
+                    id: Date.now(), // Using timestamp as unique ID
+                    title,
+                    year,
+                    subject,
+                    content,
+                    attachments,
+                    date: new Date().toISOString()
+                };
+                
+                studyMaterials.unshift(newMaterial); // Add to beginning of array
+                saveMaterials();
+                displayMaterials();
+                
+                // Reset form
+                materialForm.reset();
+                fileList.innerHTML = '';
+                uploadedFiles = [];
+            });
+            
+            // Function to handle year filtering
+            yearFilter.forEach(button => {
+                button.addEventListener('click', function() {
+                    const year = this.getAttribute('data-year');
+                    
+                    // Update active button
+                    yearFilter.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    if (year === 'all') {
+                        displayMaterials();
+                    } else {
+                        const filteredMaterials = studyMaterials.filter(
+                            material => material.year === year
+                        );
+                        displayMaterials(filteredMaterials);
+                    }
+                });
+            });
+            
+            // Function to handle subject filtering
+            filterSubject.addEventListener('change', function() {
+                const selectedSubject = this.value;
+                
+                if (selectedSubject === 'all') {
+                    displayMaterials();
+                } else {
+                    const filteredMaterials = studyMaterials.filter(
+                        material => material.subject === selectedSubject
+                    );
+                    displayMaterials(filteredMaterials);
+                }
+            });
+            
+            // Function to handle search
+            searchButton.addEventListener('click', function() {
+                const searchTerm = searchInput.value.toLowerCase();
+                
+                if (searchTerm.trim() === '') {
+                    displayMaterials();
+                    return;
+                }
+                
+                const filteredMaterials = studyMaterials.filter(material => 
+                    material.title.toLowerCase().includes(searchTerm) || 
+                    material.content.toLowerCase().includes(searchTerm) ||
+                    material.subject.toLowerCase().includes(searchTerm)
+                );
+                
+                displayMaterials(filteredMaterials);
+            });
+            
+            // Allow pressing Enter to search
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchButton.click();
+                }
+            });
+            
+            // Initial display of materials
+            displayMaterials();
+        });
+    </script>
+</body>
+</html>
